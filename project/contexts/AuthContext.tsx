@@ -28,7 +28,16 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
   const value: AuthContextType = {
     user: session?.user || null,
-    profile: session?.user as User | null,
+    profile: session?.user ? {
+      _id: session.user.id || '',
+      email: session.user.email || '',
+      password: '',
+      fullName: session.user.name || '',
+      phoneVerified: false,
+      role: (session.user.role as 'USER' | 'ADMIN') || 'USER',
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    } : null,
     loading,
     isAdmin: session?.user?.role === 'ADMIN',
   };

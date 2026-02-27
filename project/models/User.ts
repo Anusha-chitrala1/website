@@ -1,8 +1,17 @@
-import mongoose, { Schema, model, models } from 'mongoose';
+import mongoose, { Schema, model, models, Document } from 'mongoose';
 import bcrypt from 'bcryptjs';
-import { User } from '@/types';
 
-const UserSchema = new Schema<User>({
+interface IUser extends Document {
+  email: string;
+  password: string;
+  fullName: string;
+  phoneNumber?: string;
+  phoneVerified: boolean;
+  role: 'USER' | 'ADMIN';
+  avatarUrl?: string;
+}
+
+const UserSchema = new Schema<IUser>({
   email: { type: String, required: true, unique: true },
   password: { type: String, required: true },
   fullName: { type: String, required: true },
@@ -14,4 +23,4 @@ const UserSchema = new Schema<User>({
   timestamps: true,
 });
 
-export default models.User || model<User>('User', UserSchema);
+export default models.User || model<IUser>('User', UserSchema);
